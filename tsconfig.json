@@ -2,6 +2,8 @@
 	"extends": "$app/tsconfig",
 	"compilerOptions": {
 		"strict": true,
+		"module": "esnext",
+		"moduleResolution": "bundler",
 		"types": ["$app/types", "node"]
 	},
 	"include": ["src", "vite.config.ts", "playwright.config.ts"]
