@@ -42,11 +42,16 @@ export const faqItems = [
 	}
 ] as const;
 
+export const defaultSiteUrl = 'https://zentaris.in';
+
 type OriginSource = { origin: string; pathname?: string };
 
-export function siteOrigin(url: OriginSource): string {
+// Pages are prerendered, so `url.origin` is a build-time placeholder
+// (http://sveltekit-prerender). Never derive public URLs from it.
+// eslint-disable-next-line @typescript-eslint/no-unused-vars
+export function siteOrigin(_url: OriginSource): string {
 	const fromEnv = import.meta.env.PUBLIC_SITE_URL as string | undefined;
-	return (fromEnv ?? url.origin).replace(/\/$/, '');
+	return (fromEnv || defaultSiteUrl).replace(/\/$/, '');
 }
 
 export function canonicalUrl(url: OriginSource): string {
