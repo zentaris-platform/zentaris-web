@@ -25,6 +25,10 @@
 </script>
 
 <svelte:head>
+	<meta
+		name="business-profile-verification"
+		content="2xx3lZ1Skf6QgjYH0Tx1yd9AQZEfz6b_kTsCoaEtPpk"
+	/>
 	{@html `<script type="application/ld+json">${extraJson}</script>`}
 </svelte:head>
 
